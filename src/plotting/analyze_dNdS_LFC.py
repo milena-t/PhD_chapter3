@@ -537,12 +537,13 @@ def plot_dNdS_rank_conserved(summary_paths_AX_list:dict, outfile = "", maxdNdS =
         partner_lists_X[partner] = make_phylogeny_rank_dict(summary_data_X, focal_species=partner, max_dNdS=maxdNdS)
 
     
-    y_label = f"dN/dS"
     if maxdNdS>0:
-        y_label = f"dN/dS (max. < {maxdNdS})"
+        y_label = f"\\textit{{dN}}/\\textit{{dS}} (max. < {maxdNdS})"
     
-    fs = 25 # font size
+    plt.rcParams['text.usetex'] = True
+    fs = 30 # font size
 
+    y_label = f"\\textit{{dN}}/\\textit{{dS}}"
     # set figure aspect ratio
     aspect_ratio = 10 / 28
     height_pixels = 1700  # Height in pixels
@@ -638,7 +639,7 @@ def plot_dNdS_rank_conserved(summary_paths_AX_list:dict, outfile = "", maxdNdS =
     for i,partner in enumerate(sorted(partner_species)):
         print(f"/////////////////////// {partner} ///////////////////////")
         partner_title=partner.replace("_", ". ")
-        plot_title = f"{partner_title}"
+        plot_title = f"\\textit{{{partner_title}}}"
         if i<2:
             plot_x_axis=False
         else:
@@ -727,8 +728,8 @@ def boxplot_dNdS(full_table_paths_dict, outfile, maxdNdS=2, partner_species="C_c
     if only_chr != "":
         pos_sel = False
 
-    X_df = pd.read_csv(full_table_paths_dict["X"], sep="\t")
-    A_df = pd.read_csv(full_table_paths_dict["A"], sep="\t")
+    X_df = pd.read_csv(full_table_paths_dict["X_old"], sep="\t")
+    A_df = pd.read_csv(full_table_paths_dict["A_old"], sep="\t")
     X_df["chromosome"] = ["X"]*X_df.shape[0]
     A_df["chromosome"] = ["A"]*A_df.shape[0]
     df = pd.concat([A_df,X_df], ignore_index=True)
@@ -746,12 +747,16 @@ def boxplot_dNdS(full_table_paths_dict, outfile, maxdNdS=2, partner_species="C_c
     else:
         nested_vals_dict_a = make_phylogeny_rank_nested_dict(df, tissue="abdomen", max_dNdS=maxdNdS)
         nested_vals_dict_ht = make_phylogeny_rank_nested_dict(df, tissue="head_thorax", max_dNdS=maxdNdS)
+
+    plt.rcParams['text.usetex'] = True # use \textit{} for species names
+    plt.rcParams['text.latex.preamble'] = r'\usepackage{sfmath} \renewcommand{\familydefault}{\sfdefault}'
+    plt.rcParams['font.family'] = 'sans-serif'
     
-    y_label = f"dN/dS"
+    y_label = f"\\textit{{dN}}/\\textit{{dS}}"
     if maxdNdS>0:
-        y_label = f"dN/dS (max. {maxdNdS})"
+        y_label = f"\\textit{{dN}}/\\textit{{dS}} (max. {maxdNdS})"
     
-    fs = 30 # font size
+    fs = 38 # font size
 
     # set figure aspect ratio
     if only_chr == "":
@@ -1010,7 +1015,7 @@ def boxplot_dNdS(full_table_paths_dict, outfile, maxdNdS=2, partner_species="C_c
     if pos_sel:
         title_suffix = f"pos. sel. genes in"
     if lineplot:
-        title_suffix = f"median and standard error of dN/dS for"
+        title_suffix = f"median and standard error of \\textit{{dN}}/\\textit{{dS}} for"
     else:
         title_suffix = f"dN/dS by sex bias for"
 
@@ -1442,14 +1447,14 @@ if __name__ == "__main__":
         ## the outfile argument doesn't work, but to get it into a outfile run the command line as
         ## python3 analyze_dNdS_LFC.py > /Users/miltr339/work/PhD_code/PhD_chapter3/data/stats_summary_files/dNdS_vs_gene_age_medianreg_wald_test.txt
 
-    if False:
+    if True:
         ## plotting
-        pos_sel = False # if True plot bar charts with proportion of positive selection
+        pos_sel=False   # if True plot bar charts with proportion of positive selection
                         # if False, plot boxplot with dNdS values
-        lineplot=False   # if True, plot (conservation distance separated) line plot of dNdS medians with standard error
+        lineplot=True   # if True, plot (conservation distance separated) line plot of dNdS medians with standard error
                         # if False, plot dNds boxplot
                         # if "only_chr" is specified below plot only one chromosome category, otherwise plot A and X in the same plot
-        if False:
+        if True:
             ## plot dNdS or pos sel separated by sex bias, A/X and age rank
             if pos_sel:
                 filename=f"/Users/{username}/work/PhD_code/PhD_chapter3/data/DE_analysis/pos_sel_vs_conservation_rank_boxplot.png"
@@ -1480,7 +1485,7 @@ if __name__ == "__main__":
 
     ###### site model (pos. sel) stats and some plotting
     ## if plotting not here then in PhD_chapter3/src/plotting/analyze_site_classes.py
-    if True:
+    if False:
         ## analyze positive selection in site classes
         ## logistic regression for categorical response (positive selection True/False)
         do_chinensis_sex_bias=False
