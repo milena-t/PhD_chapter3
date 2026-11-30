@@ -78,7 +78,7 @@ def calculate_list_CI(values_list:list, cl = 0.95, verbose = False):
 
 
 
-def plot_dNdS_permutations(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dict:dict, filename = "dNdS_permutations.png", dark_mode=False, hist_label = r"$\text{dNdS}_A - \text{dNdS}_X$", violin_label="dN/dS", violin_ymax = 0, transparent=True, binary = False):
+def plot_dNdS_permutations(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dict:dict, filename = "dNdS_permutations.png", dark_mode=False, hist_label = r"$\text{dNdS}_A - \text{dNdS}_X$", violin_label=r"$dN$/$dS$", violin_ymax = 0, transparent=True, binary = False):
     """
     plot a grid of histogram distribution plots for all pairwise comparisons
     """
@@ -226,7 +226,7 @@ def plot_dNdS_permutations(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dic
 
         print(f"{row}, {col} : {species1_lab} vs. {species2_lab} --> mean(dNdS_A)-mean(dNdS_X) bootstrap: {mean_boot:.5f}, measured: {measure_diff[pair]:.3f}")
 
-    fig.suptitle(f"\\textit{{Bruchini}}: A and X dNdS violin plot and permutation test\n ", fontsize = fs*1.5)
+    fig.suptitle(f"\\textit{{Bruchini}}: A and X \\textit{{dN}}/\\textit{{dS}} violin plot and permutation test\n ", fontsize = fs*1.5)
     # Adjust layout to prevent overlap  (left, bottom, right, top)
     plt.tight_layout(rect=[0.01, 0, 1, 1])
 
@@ -241,7 +241,7 @@ def plot_dNdS_permutations(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dic
     print(f"plot saved in current working directory as: {filename} and {filename_tr}")
 
 
-def plot_dNdS_permutations_one_pair(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dict:dict, filename = "dNdS_permutations.png", dark_mode=False, hist_label = r"$\text{dNdS}_A - \text{dNdS}_X$", violin_label="dN/dS", violin_ymax = 0, transparent=True, binary = False):
+def plot_dNdS_permutations_one_pair(boot_diff:dict, measure_diff:dict, A_dict:dict, X_dict:dict, filename = "dNdS_permutations.png", dark_mode=False, hist_label = r"$\text{dNdS}_A - \text{dNdS}_X$", violin_label=r"$dN$/$dS$", violin_ymax = 0, transparent=True, binary = False):
     """
     plot a grid of histogram distribution plots for all pairwise comparisons
     """
@@ -284,7 +284,7 @@ def plot_dNdS_permutations_one_pair(boot_diff:dict, measure_diff:dict, A_dict:di
 
         species1_lab = species1.replace("_", ". ")
         species2_lab = species2.replace("_", ". ")
-        fig.suptitle(f"\\textit{{{species1_lab}}} vs. \\textit{{{species2_lab}}}: \nA and X dNdS violin plot and permutation test", fontsize = fs*1.25)
+        fig.suptitle(f"\\textit{{{species1_lab}}} vs. \\textit{{{species2_lab}}}: \nA and X \\textit{{dN}}/\\textit{{dS}} violin plot and permutation test", fontsize = fs*1.25)
         
         ### plot bootstraps
 
@@ -386,6 +386,8 @@ def plot_dNdS_pos_sel(A_dict_dNdS:dict, X_dict_dNdS:dict, pos_list_A:dict, pos_l
     fs = 30
 
     plt.rcParams['text.usetex'] = True
+    plt.rcParams['text.latex.preamble'] = r'\usepackage{sfmath} \renewcommand{\familydefault}{\sfdefault}'
+    plt.rcParams['font.family'] = 'sans-serif'
 
     colors_dict = {
         "grey" : "#3A4040", 
@@ -623,11 +625,11 @@ if __name__ == """__main__""":
     summary_paths = get_summary_paths(username=username)
 
     # bruchini
-    if False:
+    if True:
         species_excl = ["D_carinulata", "D_sublineata", "T_castaneum", "T_freemani", "C_septempunctata", "C_magnifica"]
         filename =f"/Users/{username}/work/PhD_code/PhD_chapter3/data/fastX_ortholog_ident/fastX_permutation_bruchini.png"
     # coccinella
-    elif False:
+    elif True:
         species_excl = ["D_carinulata", "D_sublineata", "T_castaneum", "T_freemani", "B_siliquastri", "A_obtectus", "C_maculatus", "C_chinensis"]
         filename =f"/Users/{username}/work/PhD_code/PhD_chapter3/data/fastX_ortholog_ident/fastX_permutation_coccinella.png"
     # tribolium
@@ -661,10 +663,10 @@ if __name__ == """__main__""":
         
         if len(pairs_list)>1:
             print(f"plot pairwise matrix ...")
-            plot_dNdS_permutations(boot_diff=bootstraps,measure_diff=median_diffs, A_dict=dNdS_dict_A, X_dict=dNdS_dict_X, filename = filename)
+            plot_dNdS_permutations(boot_diff=bootstraps,measure_diff=median_diffs, A_dict=dNdS_dict_A, X_dict=dNdS_dict_X, filename = filename, hist_label=r"$dN/dS_A - dN/dS_X$")
         else:
             print(f"plot one pair ...")
-            plot_dNdS_permutations_one_pair(boot_diff=bootstraps,measure_diff=median_diffs, A_dict=dNdS_dict_A, X_dict=dNdS_dict_X, filename = filename)
+            plot_dNdS_permutations_one_pair(boot_diff=bootstraps,measure_diff=median_diffs, A_dict=dNdS_dict_A, X_dict=dNdS_dict_X, filename = filename, hist_label=r"$dN/dS_A - dN/dS_X$")
 
     else:
         for pair in pairs_list:
