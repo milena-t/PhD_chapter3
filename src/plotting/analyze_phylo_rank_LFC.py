@@ -535,7 +535,7 @@ def check_DE_phylogeny_rank_conserved(summary_paths_AX_list:dict, outfile = "", 
         plot_DE_subplot(LFC_lists_abdomen_X, row=1, col=0, fs=fs, title=f"X-chromosome: abdomen", colors_dict=colors, abs_logFC=abs_LFC)
         plot_DE_subplot(LFC_lists_head_thorax_X, row=1, col=1, fs=fs, title=f"X-chromosome: head+thorax", colors_dict=colors, abs_logFC=abs_LFC)
         fig.supxlabel(f"conservation rank, and (number of genes)", fontsize = fs)
-    fig.supylabel(y_label, fontsize = fs, x=0.0, y=0.625)
+    fig.supylabel(y_label, fontsize = fs, x=0.0, y=0.6)
 
     # layout (left, bottom, right, top)
     plt.tight_layout(rect=[0.0, 0.05, 1, 1])
@@ -754,7 +754,7 @@ if __name__ == "__main__":
         ### statistical analysis of continuous log2FC values
         summary_paths = get_summary_paths(username=username)
         abs_logFC = True
-        if False:
+        if True:
             ## plotting the boxplot
             # check_DE_phylogeny_rank_conserved(summary_paths_AX_list=summary_paths,
             #     outfile=f"/Users/{username}/work/PhD_code/PhD_chapter3/data/DE_analysis/conservation_rank_all_sex_bias_proportion.png",
@@ -762,7 +762,7 @@ if __name__ == "__main__":
             check_DE_phylogeny_rank_conserved(summary_paths_AX_list=summary_paths,
                 outfile=f"/Users/{username}/work/PhD_code/PhD_chapter3/data/DE_analysis/conservation_rank_sig_sex_bias_proportion.png",
                 abs_LFC=abs_logFC, sig_p_threshold=0.05)
-        if True:
+        if False:
             ## statistical analysis
             table_name = f"/Users/{username}/work/PhD_code/PhD_chapter3/data/stats_summary_files/sex_bias_by_age_rank_quantreg.txt"
             logFC_quantile_regression(summary_paths, abs_LFC=abs_logFC, p_val_threshold=0.05, sep_MF=False, table_name=table_name)
