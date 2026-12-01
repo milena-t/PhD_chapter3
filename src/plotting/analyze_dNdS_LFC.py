@@ -541,6 +541,9 @@ def plot_dNdS_rank_conserved(summary_paths_AX_list:dict, outfile = "", maxdNdS =
         y_label = f"\\textit{{dN}}/\\textit{{dS}} (max. < {maxdNdS})"
     
     plt.rcParams['text.usetex'] = True
+    plt.rcParams['text.latex.preamble'] = r'\usepackage{sfmath} \renewcommand{\familydefault}{\sfdefault}'
+    plt.rcParams['font.family'] = 'sans-serif'
+    
     fs = 30 # font size
 
     y_label = f"\\textit{{dN}}/\\textit{{dS}}"
@@ -647,7 +650,7 @@ def plot_dNdS_rank_conserved(summary_paths_AX_list:dict, outfile = "", maxdNdS =
         plot_dNdS_subplot(lists_A=partner_lists_A[partner], lists_X=partner_lists_X[partner], fs=fs, row=i,title=plot_title, colors_dict=colors, plot_x_axis=plot_x_axis, ylab=y_label)
         if plot_x_axis:
             # fig.supxlabel(f"(number of genes)\nconservation rank of C. maculatus ortholog", fontsize = fs, labelpad=20)
-            ax[i].set_xlabel(f"(number of genes)\ngene age", fontsize = fs, labelpad=100)
+            ax[i].set_xlabel(f"(number of genes)\nrelative gene age", fontsize = fs, labelpad=100)
 
         # layout (left, bottom, right, top)
         plt.tight_layout(rect=[0.0, 0.05, 1, 1])
@@ -1423,7 +1426,7 @@ def run_fisher_test(counts_dict, verbose = False):
 
 if __name__ == "__main__":
 
-    username = "miltr339"
+    username = "milena"
     full_tables_dict = get_full_table_path(username=username)
     reorg_table_outfile = f"/Users/{username}/work/PhD_code/PhD_chapter3/data/DE_analysis/paml_summary_tables/paml_stats_outfile_table.tsv"
     
@@ -1447,7 +1450,7 @@ if __name__ == "__main__":
         ## the outfile argument doesn't work, but to get it into a outfile run the command line as
         ## python3 analyze_dNdS_LFC.py > /Users/miltr339/work/PhD_code/PhD_chapter3/data/stats_summary_files/dNdS_vs_gene_age_medianreg_wald_test.txt
 
-    if True:
+    if False:
         ## plotting
         pos_sel=False   # if True plot bar charts with proportion of positive selection
                         # if False, plot boxplot with dNdS values
@@ -1506,7 +1509,7 @@ if __name__ == "__main__":
         run_fisher_test(fisher_counts_dict, verbose=True)
         ###################################################
 
-    if False:
+    if True:
         ###################################################
         ## boxplot dNdS by rank and chromosome but no sex bias
         filename=f"/Users/{username}/work/PhD_code/PhD_chapter3/data/DE_analysis/dNdS_vs_conservation_rank.png"
